@@ -81,6 +81,8 @@ document.getElementById("translateBtn").addEventListener("click", async () => {
   if (mode === "morse2text") {
     // Gunakan RNN di backend untuk Morse → Text
     try {
+      console.log("Mengirim data ke server dengan input:", text);
+      console.log("Endpoint yang dipanggil: /translate");
       const response = await fetch("/translate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -99,4 +101,5 @@ document.getElementById("translateBtn").addEventListener("click", async () => {
     flashLight(morseResult);
   }
 });
+
 
